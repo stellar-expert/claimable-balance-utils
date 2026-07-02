@@ -1,4 +1,4 @@
-import {StrKey} from '@stellar/stellar-base'
+import {StrKey, xdr} from '@stellar/stellar-sdk'
 
 function xdrParseAccountAddress(accountId) {
     if (!accountId)
@@ -28,7 +28,8 @@ function wrapCondition(condition, level) {
 }
 
 function xdrParseClaimantPredicate(predicate, level, negate = false) {
-    if (!predicate) return {}
+    if (!predicate)
+        return {}
     const type = predicate.switch().name
     const value = predicate.value()
     switch (type) {
@@ -83,8 +84,8 @@ function secondsToNumber(seconds) {
 
 /**
  * Parse claimable balance condition and return formatted human-friendly predicate
- * @param {Claimant} claimant - Claimant condition with destination and predicate
- * @return {{predicate: String, destination: String}}
+ * @param {{destination: string|xdr.AccountId, predicate: xdr.ClaimPredicate}} claimant - Claimant condition with destination and predicate
+ * @return {{predicate: string, destination: string}}
  */
 export function xdrParseClaimant(claimant) {
     return {

@@ -1,21 +1,39 @@
 {
   "name": "@stellar-expert/claimable-balance-utils",
-  "version": "1.4.1",
+  "version": "2.0.0",
   "description": "Utilities for Stellar claimable balances",
+  "author": "orbitlens <orbit@stellar.expert>",
+  "license": "MIT",
   "type": "module",
-  "main": "index.js",
-  "module": "index.js",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "types": "src/index.d.ts",
   "sideEffects": false,
   "repository": {
     "type": "git",
     "url": "git+https://github.com/stellar-expert/claimable-balance-utils.git"
   },
-  "author": "orbitlens <orbit@stellar.expert>",
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/stellar-expert/claimable-balance-utils/issues"
   },
+  "exports": {
+    "types": "./src/index.d.ts",
+    "import": "./src/index.js",
+    "require": "./lib/asset-descriptor.js"
+  },
+  "scripts": {
+    "prepare": "rollup -c"
+  },
   "peerDependencies": {
-    "@stellar/stellar-base": "*"
-  }
+    "@stellar/stellar-sdk": "*"
+  },
+  "devDependencies": {
+    "@rollup/plugin-terser": "1.0.0",
+    "rollup": "4.62.2"
+  },
+  "files": [
+    "src/",
+    "lib/",
+    "!src/bundle.js"
+  ]
 }
