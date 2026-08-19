@@ -134,9 +134,9 @@ class ClaimableBalancePredicateOverlapParser {
         if (predicate.abs_after)
             return ClaimableInterval.after(parseTime(predicate.abs_after))
         if (predicate.rel_before)
-            return ClaimableInterval.before(this.pointInTime + parseTime(predicate.rel_before))
+            return ClaimableInterval.before(this.pointInTime + parseRelativeSeconds(predicate.rel_before))
         if (predicate.rel_after)
-            return ClaimableInterval.after(this.pointInTime + parseTime(predicate.rel_after))
+            return ClaimableInterval.after(this.pointInTime + parseRelativeSeconds(predicate.rel_after))
         if (predicate.unconditional)
             return ClaimableInterval.unconditional()
 
@@ -146,6 +146,20 @@ class ClaimableBalancePredicateOverlapParser {
 
 function parseTime(time) {
     return new Date(time).getTime() / 1000 | 0
+}
+
+/**
+ * Parse a relative predicate offset, which is a count of seconds rather than a
+ * point in time. Passing it through parseTime() would run it through the Date
+ * parser, where "3600" reads as the year 3600.
+ * @param {String|Number} seconds
+ * @return {Number}
+ */
+function parseRelativeSeconds(seconds) {
+    const parsed = typeof seconds === 'number' ? seconds : parseInt(seconds, 10)
+    if (!Number.isFinite(parsed))
+        throw new TypeError(`Invalid relative predicate offset: ${JSON.stringify(seconds)}`)
+    return parsed
 }
 
 /**
